@@ -1,0 +1,97 @@
+# IT Hub Marocain 🇲🇦💻
+
+**IT Hub Marocain** is a premium, maximalist, and hyper-dynamic events platform designed to centralize and energize the tech ecosystem in Morocco. It connects tech enthusiasts with organizers through a modern, immersive web experience.
+
+## 🚀 Features
+
+### For Visitors (Front-Office)
+-   **Immersive Design:** "Maximalist" aesthetic with neon glows, glassmorphism, and dynamic animations (Particles.js, CSS Animations).
+-   **Event Catalog:** Browse events by category (AI, Web, Cloud, etc.) with advanced filtering.
+-   **Event Details:** Detailed event pages with location, price, and capacity information.
+-   **Responsive:** Fully optimized for desktop and mobile devices.
+
+### For Users (Members)
+-   **Secure Authentication:** User registration and login system.
+-   **Dashboard:** Personal dashboard to track registered events and download tickets.
+-   **Event Registration:** One-click registration for free and paid events.
+
+### For Administrators (Back-Office)
+-   **Admin Dashboard:** Real-time statistics (Total Events, Registrations, Revenue, Categories).
+-   **Event Management:** Create, edit, and delete events.
+-   **Category Management:** Manage event categories and their colors.
+-   **Registration Management:** View all registrations and export data to CSV.
+
+## 🛠️ Tech Stack
+
+-   **Backend:** PHP 8.3 (Native / PDO)
+-   **Database:** MySQL 8.0
+-   **Frontend:** HTML5, CSS3 (Custom + Bootstrap 5), JavaScript (Vanilla)
+-   **Libraries:**
+    -   Address Bootstrap 5 (UI Framework)
+    -   FontAwesome 6 (Icons)
+    -   Chart.js (Admin Analytics)
+    -   Google Fonts (Orbitron, Rajdhani)
+
+## ⚙️ Run with Docker (recommended)
+
+1. **Prepare configuration**
+    ```bash
+    cp .env.example .env
+    ```
+    In PowerShell, use `Copy-Item .env.example .env`.
+    Change every `change_me` value in `.env`. The file is ignored by Git.
+
+2. **Build and start the application**
+    ```bash
+    docker compose build
+    docker compose up -d
+    docker compose ps
+    ```
+    Open `http://localhost:8080` (or the `APP_PORT` configured in `.env`).
+
+3. **Administrator login**
+    Use `ADMIN_USERNAME` and `ADMIN_PASSWORD` from your local `.env` at `/admin/login.php`.
+
+4. **Stop the services**
+    ```bash
+    docker compose down
+    ```
+    The MySQL data remains in the `mysql_data` volume. Do not use `docker compose down -v` unless you intend to delete it.
+
+On the first start, MySQL initializes the database from `schema.sql`, `schema_users.sql`, then `sample_events.sql`. These scripts run only when the database volume is empty. The sample events are relative to the initialization date.
+
+## 🧪 Functional browser tests
+
+With the Docker services running, install the development test dependencies and Chromium once, then run the end-to-end suite:
+
+```bash
+npm ci
+npx playwright install chromium
+npm run test:e2e
+```
+
+In PowerShell, use `npm.cmd ci`, `npx.cmd playwright install chromium`, and `npm.cmd run test:e2e`.
+
+The tests cover member registration/login/logout, event filtering/favorites/registration/ticket retrieval, and administrator event create/edit/delete. Test accounts, registrations, and test events are cleaned up afterward. Node.js is needed only for these tests; it is not part of the application container.
+
+## ⚙️ Run without Docker
+
+Configure `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, and `DB_PASSWORD` in the PHP process environment, create the database, and import the SQL files in the same order listed above. Serve the repository root with Apache/PHP and open the resulting local URL.
+
+## 📂 Project Structure
+
+-   `/admin`: Back-office panel files.
+-   `/api`: AJAX endpoints and logic.
+-   `/assets`: CSS, JS, and image resources.
+-   `/auth`: User authentication (Login/Register).
+-   `/config`: Database connection settings.
+-   `/includes`: Reusable header, footer, and components.
+-   `index.php`: The main landing page.
+
+## 🤝 Contributing
+
+Contributions are welcome! Please fork the repository and submit a pull request for any enhancements.
+
+## 📄 License
+
+This project is open-source and available under the [MIT License](LICENSE).
